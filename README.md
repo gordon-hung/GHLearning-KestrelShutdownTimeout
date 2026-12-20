@@ -1,45 +1,79 @@
-# GHLearning-KestrelShutdownTimeout
+# ghlearning-kestrelshutdowntimeout
 
-### 關機逾時
-指定等待 Web 主機關機的時間長度。
+**English** | [繁體中文](README.zh-TW.md)
 
-- 索引鍵：shutdownTimeoutSeconds
-- 類型：int
-- 預設值：5
-- 設定使用：UseShutdownTimeout
-- 環境變數：ASPNETCORE_SHUTDOWNTIMEOUTSECONDS
+A small ASP.NET Core app that shows how the **host shutdown timeout** affects graceful shutdown. Background services keep working while the app stops, and `LifetimeEventsHostedService` logs the `ApplicationStarted`, `ApplicationStopping` and `ApplicationStopped` events, so you can see when running work is cut off.
 
-雖然索引鍵接受 int 與 UseSetting (例如 .UseSetting(WebHostDefaults.ShutdownTimeoutKey, "10"))，UseShutdownTimeout 擴充方法會採用 TimeSpan。
+## Project
 
-#### 在逾時期間，裝載會：
-- 觸發程序 IApplicationLifetime.ApplicationStopping。
-- 嘗試停止託管的服務，並記錄無法停止之服務的任何錯誤。
+| File | Role |
+|---|---|
+| `Program.cs` | Host setup; `UseShutdownTimeout` is left commented out so the timeout comes from `ASPNETCORE_SHUTDOWNTIMEOUTSECONDS` |
+| `LifetimeEventsHostedService.cs` | Logs the `IHostApplicationLifetime` events |
+| `TimeBackgroundService.cs` | Logs a counter every second; when shutdown starts it runs a final **35-second** task |
+| `TimeOutBackgroundService.cs` | When shutdown starts it runs a final **45-second** task |
+| `GlobalSettings.cs` | Shared `ShutdownTimeout` flag that tells the background services shutdown has started |
 
-#### [UseShutdownTimeout Default](https://source.dot.net/#Microsoft.Extensions.Hosting/HostOptions.cs)
+## Shutdown timeout
+
+Specifies how long to wait for the web host to shut down.
+
+- Key: `shutdownTimeoutSeconds`
+- Type: `int`
+- Default: 5 seconds for the web host setting; `HostOptions.ShutdownTimeout` defaults to **30 seconds** in current .NET versions (see below)
+- Set with: `UseShutdownTimeout`
+- Environment variable: `ASPNETCORE_SHUTDOWNTIMEOUTSECONDS`
+
+The key accepts an `int` through `UseSetting` (for example `.UseSetting(WebHostDefaults.ShutdownTimeoutKey, "10")`), while the `UseShutdownTimeout` extension method takes a `TimeSpan`.
+
+### During the timeout period, hosting:
+
+- Triggers `IHostApplicationLifetime.ApplicationStopping`.
+- Attempts to stop hosted services, logging any errors for services that fail to stop.
+
+### [`HostOptions.ShutdownTimeout` default](https://source.dot.net/#Microsoft.Extensions.Hosting/HostOptions.cs)
+
+```csharp
+/// <summary>
+/// Gets or sets the default timeout for <see cref="IHost.StopAsync(CancellationToken)"/>.
+/// </summary>
+/// <remarks>
+/// This timeout also encompasses all host services implementing
+/// <see cref="IHostedLifecycleService.StoppingAsync(CancellationToken)"/> and
+/// <see cref="IHostedLifecycleService.StoppedAsync(CancellationToken)"/>.
+/// </remarks>
+public TimeSpan ShutdownTimeout { get; set; } = TimeSpan.FromSeconds(30);
 ```
-        /// <summary>
-        /// Gets or sets the default timeout for <see cref="IHost.StopAsync(CancellationToken)"/>.
-        /// </summary>
-        /// <remarks>
-        /// This timeout also encompasses all host services implementing
-        /// <see cref="IHostedLifecycleService.StoppingAsync(CancellationToken)"/> and
-        /// <see cref="IHostedLifecycleService.StoppedAsync(CancellationToken)"/>.
-        /// </remarks>
-        public TimeSpan ShutdownTimeout { get; set; } = TimeSpan.FromSeconds(30);
-```
 
-如果在所有的託管服務停止之前逾時期限已到期，則應用程式關閉時，會停止任何剩餘的作用中服務。 即使服務尚未完成處理也會停止。 如果服務需要更多時間才能停止，請增加逾時。
+If the timeout expires before all hosted services stop, any remaining active services are stopped when the app shuts down, even if they haven't finished processing. If services need more time to stop, increase the timeout.
 
-### ASPNETCORE_SHUTDOWNTIMEOUTSECONDS
-```
+### `ASPNETCORE_SHUTDOWNTIMEOUTSECONDS`
+
+```json
 "ASPNETCORE_SHUTDOWNTIMEOUTSECONDS": "40"
 ```
 
-### UseShutdownTimeout
-```
-builder.WebHost.UseShutdownTimeout()
+### `UseShutdownTimeout`
+
+```csharp
+builder.WebHost.UseShutdownTimeout(TimeSpan.FromSeconds(40));
 ```
 
-## 資料來源
-- [C# 關機逾時](https://learn.microsoft.com/zh-tw/aspnet/core/fundamentals/host/web-host?view=aspnetcore-9.0#shutdown-timeout)
-- [HostOptions](https://source.dot.net/#Microsoft.Extensions.Hosting/HostOptions.cs)
+## Getting started
+
+Prerequisite: [.NET 11 SDK](https://dotnet.microsoft.com/download).
+
+```bash
+dotnet run --project src/GHLearning.KestrelShutdownTimeout.WebApp
+```
+
+Press `Ctrl+C` and watch the log. With a 40-second timeout, the 35-second task logs `Finish` while the 45-second task is cut off before it can.
+
+## Sources
+
+- [Shutdown timeout (ASP.NET Core web host)](https://learn.microsoft.com/aspnet/core/fundamentals/host/web-host#shutdown-timeout)
+- [HostOptions source](https://source.dot.net/#Microsoft.Extensions.Hosting/HostOptions.cs)
+
+## For AI agents
+
+See [AGENTS.md](AGENTS.md) for repository conventions and commands.
