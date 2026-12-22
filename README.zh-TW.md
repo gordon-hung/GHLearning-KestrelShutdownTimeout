@@ -1,5 +1,7 @@
 # ghlearning-kestrelshutdowntimeout
 
+[![.NET](https://github.com/gordon-hung/ghlearning-kestrelshutdowntimeout/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-kestrelshutdowntimeout/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-kestrelshutdowntimeout/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-kestrelshutdowntimeout)
+
 [English](README.md) | **繁體中文**
 
 示範 **主機關機逾時** 如何影響正常關機的小型 ASP.NET Core 應用程式。應用程式停止時背景服務仍在工作，`LifetimeEventsHostedService` 會記錄 `ApplicationStarted`、`ApplicationStopping`、`ApplicationStopped` 事件，讓您觀察執行中的工作何時被中斷。
@@ -64,8 +66,11 @@ builder.WebHost.UseShutdownTimeout(TimeSpan.FromSeconds(40));
 需求：[.NET 11 SDK](https://dotnet.microsoft.com/download)。
 
 ```bash
+dotnet test
 dotnet run --project src/GHLearning.KestrelShutdownTimeout.WebApp
 ```
+
+測試在記憶體內執行並停止應用程式，不會等待最後的 35 秒與 45 秒工作。
 
 按下 `Ctrl+C` 觀察記錄。逾時設為 40 秒時，35 秒的工作會記錄 `Finish`，45 秒的工作則會在記錄 `Finish` 前被中斷。
 

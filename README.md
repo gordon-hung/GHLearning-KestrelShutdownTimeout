@@ -1,5 +1,7 @@
 # ghlearning-kestrelshutdowntimeout
 
+[![.NET](https://github.com/gordon-hung/ghlearning-kestrelshutdowntimeout/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-kestrelshutdowntimeout/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-kestrelshutdowntimeout/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-kestrelshutdowntimeout)
+
 **English** | [繁體中文](README.zh-TW.md)
 
 A small ASP.NET Core app that shows how the **host shutdown timeout** affects graceful shutdown. Background services keep working while the app stops, and `LifetimeEventsHostedService` logs the `ApplicationStarted`, `ApplicationStopping` and `ApplicationStopped` events, so you can see when running work is cut off.
@@ -64,8 +66,11 @@ builder.WebHost.UseShutdownTimeout(TimeSpan.FromSeconds(40));
 Prerequisite: [.NET 11 SDK](https://dotnet.microsoft.com/download).
 
 ```bash
+dotnet test
 dotnet run --project src/GHLearning.KestrelShutdownTimeout.WebApp
 ```
+
+The tests run the app in memory and stop it without waiting for the final 35 and 45-second tasks.
 
 Press `Ctrl+C` and watch the log. With a 40-second timeout, the 35-second task logs `Finish` while the 45-second task is cut off before it can.
 
