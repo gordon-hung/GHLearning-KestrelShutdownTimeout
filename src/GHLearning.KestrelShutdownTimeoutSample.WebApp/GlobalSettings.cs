@@ -1,4 +1,4 @@
-﻿namespace GHLearning.KestrelShutdownTimeout.WebApp;
+﻿namespace GHLearning.KestrelShutdownTimeoutSample.WebApp;
 
 public class GlobalSettings
 {

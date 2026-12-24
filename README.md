@@ -1,6 +1,6 @@
-# ghlearning-kestrelshutdowntimeout
+# ghlearning-kestrel-shutdown-timeout-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-kestrelshutdowntimeout/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-kestrelshutdowntimeout/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-kestrelshutdowntimeout/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-kestrelshutdowntimeout)
+[![.NET](https://github.com/gordon-hung/ghlearning-kestrel-shutdown-timeout-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-kestrel-shutdown-timeout-sample/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-kestrel-shutdown-timeout-sample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-kestrel-shutdown-timeout-sample)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -67,7 +67,7 @@ Prerequisite: [.NET 11 SDK](https://dotnet.microsoft.com/download).
 
 ```bash
 dotnet test
-dotnet run --project src/GHLearning.KestrelShutdownTimeout.WebApp
+dotnet run --project src/GHLearning.KestrelShutdownTimeoutSample.WebApp
 ```
 
 The tests run the app in memory and stop it without waiting for the final 35 and 45-second tasks.

@@ -28,7 +28,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\src\GHLearning.KestrelShutdownTimeout.WebApp\GHLearning.KestrelShutdownTimeout.WebApp.csproj" />
+		<ProjectReference Include="..\..\src\GHLearning.KestrelShutdownTimeoutSample.WebApp\GHLearning.KestrelShutdownTimeoutSample.WebApp.csproj" />
 	</ItemGroup>
 
 </Project>

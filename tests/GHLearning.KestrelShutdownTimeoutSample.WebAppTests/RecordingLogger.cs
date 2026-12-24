@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
 using Microsoft.Extensions.Logging;
 
-namespace GHLearning.KestrelShutdownTimeout.WebAppTests;
+namespace GHLearning.KestrelShutdownTimeoutSample.WebAppTests;
 
 internal sealed class RecordingLogger<T> : ILogger<T>
 {

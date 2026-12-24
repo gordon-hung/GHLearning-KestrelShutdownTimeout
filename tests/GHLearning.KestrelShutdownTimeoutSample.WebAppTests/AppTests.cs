@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text.Json;
-using GHLearning.KestrelShutdownTimeout.WebApp;
-using GHLearning.KestrelShutdownTimeout.WebApp.Controllers;
+using GHLearning.KestrelShutdownTimeoutSample.WebApp;
+using GHLearning.KestrelShutdownTimeoutSample.WebApp.Controllers;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -9,7 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
-namespace GHLearning.KestrelShutdownTimeout.WebAppTests;
+namespace GHLearning.KestrelShutdownTimeoutSample.WebAppTests;
 
 public sealed class AppTests
 {

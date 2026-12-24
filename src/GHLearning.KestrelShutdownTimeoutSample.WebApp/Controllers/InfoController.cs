@@ -3,7 +3,7 @@ using System.Net.Sockets;
 using System.Reflection;
 using Microsoft.AspNetCore.Mvc;
 
-namespace GHLearning.KestrelShutdownTimeout.WebApp.Controllers;
+namespace GHLearning.KestrelShutdownTimeoutSample.WebApp.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]

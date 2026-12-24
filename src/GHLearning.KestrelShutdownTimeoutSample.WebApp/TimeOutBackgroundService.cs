@@ -1,13 +1,13 @@
-﻿using GHLearning.KestrelShutdownTimeout.WebApp;
+﻿using GHLearning.KestrelShutdownTimeoutSample.WebApp;
 
-namespace GHLearning.KestrelShutdownTimeout.WebApp;
+namespace GHLearning.KestrelShutdownTimeoutSample.WebApp;
 
-public class TimeBackgroundService(
+public class TimeOutBackgroundService(
 	ILogger<TimeBackgroundService> logger,
 	TimeProvider timeProvider,
 	GlobalSettings globalSettings) : BackgroundService
 {
-	private readonly int _seconds = 35;
+	private readonly int _seconds = 45;
 	private int _count = 0;
 
 	protected override async Task ExecuteAsync(CancellationToken stoppingToken)

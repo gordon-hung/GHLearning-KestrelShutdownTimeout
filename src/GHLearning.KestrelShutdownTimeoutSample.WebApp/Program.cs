@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Scalar.AspNetCore;
-using GHLearning.KestrelShutdownTimeout.WebApp;
+using GHLearning.KestrelShutdownTimeoutSample.WebApp;
 
 var builder = WebApplication.CreateBuilder(args);
 

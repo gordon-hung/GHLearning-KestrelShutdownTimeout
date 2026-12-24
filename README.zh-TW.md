@@ -1,6 +1,6 @@
-# ghlearning-kestrelshutdowntimeout
+# ghlearning-kestrel-shutdown-timeout-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-kestrelshutdowntimeout/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-kestrelshutdowntimeout/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-kestrelshutdowntimeout/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-kestrelshutdowntimeout)
+[![.NET](https://github.com/gordon-hung/ghlearning-kestrel-shutdown-timeout-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-kestrel-shutdown-timeout-sample/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-kestrel-shutdown-timeout-sample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-kestrel-shutdown-timeout-sample)
 
 [English](README.md) | **繁體中文**
 
@@ -67,7 +67,7 @@ builder.WebHost.UseShutdownTimeout(TimeSpan.FromSeconds(40));
 
 ```bash
 dotnet test
-dotnet run --project src/GHLearning.KestrelShutdownTimeout.WebApp
+dotnet run --project src/GHLearning.KestrelShutdownTimeoutSample.WebApp
 ```
 
 測試在記憶體內執行並停止應用程式，不會等待最後的 35 秒與 45 秒工作。

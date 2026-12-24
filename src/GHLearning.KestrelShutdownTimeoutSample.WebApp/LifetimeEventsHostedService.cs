@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Options;
-using GHLearning.KestrelShutdownTimeout.WebApp;
+using GHLearning.KestrelShutdownTimeoutSample.WebApp;
 
-namespace GHLearning.KestrelShutdownTimeout.WebApp;
+namespace GHLearning.KestrelShutdownTimeoutSample.WebApp;
 
 internal class LifetimeEventsHostedService(
 	ILogger<LifetimeEventsHostedService> logger,
